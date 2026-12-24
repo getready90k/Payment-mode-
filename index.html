@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment &amp; Services Portal</title>
+<style>
+:root{--navy:#0c2238;--blue:#135a7e;--mint:#4fd1b5;--ink:#162a38;--muted:#607382;--bg:#eef3f7;--card:#ffffff;--border:#dce5ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(125deg,#0c2238 0%,#154d6d 100%);color:#fff;padding:20px 18px;box-shadow:0 4px 16px rgba(12,34,56,0.14)}
+.wrap{max-width:1020px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;background:var(--mint);color:var(--navy);display:grid;place-items:center;border-radius:12px;font-weight:900;font-size:22px;box-shadow:0 4px 10px rgba(79,209,181,0.3)}
+h1{font-size:clamp(20px,3.8vw,28px);margin:0;letter-spacing:-0.3px}
+.tag{color:#c5d9e8;font-size:13px;margin-top:3px}
+main{max-width:1020px;width:100%;margin:24px auto;padding:0 16px;flex:1}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 8px 26px rgba(16,43,70,0.06);margin-bottom:18px}
+h2{font-size:19px;margin:0 0 14px;color:var(--navy)}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.5}
+label{font-size:13px;font-weight:600;color:#2c4356;display:block;margin-top:4px}
+input,select{width:100%;padding:12px 13px;border:1px solid #c5d4df;border-radius:10px;font:inherit;margin:6px 0 14px;background:#fcfdfe;transition:border .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(19,90,126,0.12)}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--blue);color:#fff;margin:4px 6px 4px 0;text-decoration:none;transition:transform .12s,background .2s}
+button:hover,a.btn:hover{background:#0f4a68}
+button:active,a.btn:active{transform:scale(0.98)}
+button.alt{background:#e7f0f5;color:#143f57}
+button.alt:hover{background:#d7e6ef}
+a.btn.super{background:linear-gradient(120deg,#111827,#1f2937);color:#5ef2c6;border:1px solid #374151}
+a.btn.super:hover{background:#0b101a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:11px 0;font-size:14px}
+.row span{color:var(--muted)}
+.total{font-size:24px;color:#0e7a5f;font-weight:800}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:20px;align-items:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.tabs button{background:#edf3f7;color:#1f445c;margin:0}
+.tabs button.active{background:var(--navy);color:#fff}
+.receipt{border:1px solid #cbd7e0;border-top:4px solid var(--navy);border-radius:12px;padding:20px;background:#fbfdfe;box-shadow:0 4px 14px rgba(0,0,0,0.03)}
+.stamp{font-size:10px;font-weight:800;letter-spacing:0.6px;color:#0f6b53;background:#def7ef;border:1px solid #a8e6d2;border-radius:20px;padding:5px 10px}
+.actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e7edf2}
+th{color:var(--muted);font-weight:600;background:#f6f9fb}
+#login{max-width:420px;margin:52px auto;text-align:left}
+.err{color:#b91c1c;font-size:12.5px;font-weight:600;min-height:18px;margin:6px 0 0}
+.small{font-size:11.5px;color:var(--muted);margin-top:12px}
+footer{text-align:center;padding:18px 14px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:0.3px;border-top:1px solid var(--border);background:#fff;margin-top:20px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{margin-top:16px}.actions button,.actions a.btn{width:100%;margin:4px 0}}
+@media print{header,footer,.no-print,#login,.tabs,.actions{display:none!important}body{background:#fff}main{margin:0;padding:0}.card{box-shadow:none;border:0;padding:0}.receipt{border:1px solid #888;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap brand">
+    <div class="logo">P</div>
+    <div>
+      <h1>Payment &amp; Tax Portal</h1>
+      <div class="tag">Secure billing dashboard · Transparent GST receipts</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="login" class="card">
+    <h2>Portal Login</h2>
+    <p class="muted" style="margin-bottom:16px">Enter your authorised password to access the billing dashboard and receipts.</p>
+    <label for="pass">Password</label>
+    <input id="pass" type="password" placeholder="Enter password" autocomplete="current-password">
+    <button id="loginBtn" style="width:100%;margin:4px 0">Unlock Dashboard</button>
+    <p id="loginErr" class="err"></p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="card">
+      <div class="row no-print" style="margin-top:0">
+        <div>
+          <h2 style="margin:0">Billing Dashboard</h2>
+          <div class="muted">Create GST receipts and open super.money directly</div>
+        </div>
+        <button class="alt" id="logout">Log Out</button>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="active" data-tab="calculator">Payment &amp; Receipt</button>
+        <button data-tab="history">History</button>
+      </div>
+
+      <div id="calculator">
+        <div class="grid">
+          <div class="no-print">
+            <label for="receiver">Receiver Name</label>
+            <input id="receiver" placeholder="e.g. Gudwin Samad">
+
+            <label for="customer">Payer / Customer Name (optional)</label>
+            <input id="customer" placeholder="e.g. Customer Name or Ref ID">
+
+            <label for="amount">Base Amount (₹)</label>
+            <input id="amount" type="number" min="0" step="0.01" value="1000">
+
+            <label for="gstRate">GST Tax Rate</label>
+            <select id="gstRate">
+              <option value="2">2%</option>
+              <option value="3">3%</option>
+              <option value="4">4%</option>
+              <option value="5">5%</option>
+            </select>
+          </div>
+
+          <div class="receipt">
+            <div class="row" style="margin-top:0">
+              <strong style="font-size:15px;letter-spacing:0.4px">PAYMENT RECEIPT</strong>
+              <span class="stamp">VERIFIED</span>
+            </div>
+            <p class="muted" style="margin:4px 0 12px">Receipt ID: <b id="receiptId">INV-DRAFT</b><br>Date: <span id="receiptDate"></span></p>
+            <div class="row"><span>Receiver Name</span><b id="rReceiver">—</b></div>
+            <div class="row"><span>Payer / Ref</span><b id="rCustomer">—</b></div>
+            <hr style="border:0;border-top:1px solid #e2e8f0;margin:10px 0">
+            <div class="row"><span>Base Amount</span><b id="base">₹1,000.00</b></div>
+            <div class="row"><span id="gstLabel">GST Tax (2%)</span><b id="tax">₹20.00</b></div>
+            <hr style="border:0;border-top:1px dashed #b9c9d4;margin:12px 0">
+            <div class="row"><b>Total Payable</b><b class="total" id="total">₹1,020.00</b></div>
+            <p class="small">Generated via Payment &amp; Services Portal. GST applied as selected.</p>
+          </div>
+        </div>
+
+        <div class="actions no-print">
+          <a id="superMoneyBtn" href="https://super.money/" target="_blank" rel="noopener" class="btn super">Open super.money App ↗</a>
+          <button id="save">Save Receipt</button>
+          <button class="alt" id="print">Print / Save PDF</button>
+          <button class="alt" id="image">Download Receipt Image</button>
+        </div>
+      </div>
+
+      <div id="history" class="hidden">
+        <div class="row">
+          <h2 style="margin:0">Receipt History</h2>
+          <button class="alt no-print" id="clear">Clear History</button>
+        </div>
+        <div id="historyList" style="overflow-x:auto;margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>payment and services</footer>
+
+<script>
+const PORTAL_PASSWORD = "gudwin0";
+const $ = id => document.getElementById(id);
+let last = {};
+
+function money(x) {
+  return "₹" + Number(x).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function calc() {
+  const amount = Math.max(0, Number($("amount").value) || 0);
+  const gst = Number($("gstRate").value) || 0;
+  const tax = amount * gst / 100;
+  const total = amount + tax;
+  const receiver = $("receiver").value.trim() || "—";
+  const customer = $("customer").value.trim() || "—";
+  const dateStr = new Date().toLocaleString("en-IN");
+
+  last = { amount, gst, tax, total, receiver, customer, dateStr };
+
+  $("rReceiver").textContent = receiver;
+  $("rCustomer").textContent = customer;
+  $("receiptDate").textContent = dateStr;
+  $("base").textContent = money(amount);
+  $("gstLabel").textContent = "GST Tax (" + gst + "%)";
+  $("tax").textContent = money(tax);
+  $("total").textContent = money(total);
+  return last;
+}
+
+["amount", "gstRate", "receiver", "customer"].forEach(id => $(id).addEventListener("input", calc));
+$("gstRate").addEventListener("change", calc);
+
+$("loginBtn").onclick = () => {
+  if ($("pass").value === PORTAL_PASSWORD) {
+    $("login").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("loginErr").textContent = "";
+    calc();
+    renderHistory();
+  } else {
+    $("loginErr").textContent = "Incorrect password. Please try again.";
+  }
+};
+
+$("pass").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+
+$("logout").onclick = () => {
+  $("app").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("pass").value = "";
+};
+
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x === btn));
+    ["calculator", "history"].forEach(t => $(t).classList.toggle("hidden", t !== btn.dataset.tab));
+    if (btn.dataset.tab === "history") renderHistory();
+  };
+});
+
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem("ptp_receipts_v2") || "[]"); }
+  catch (e) { return []; }
+}
+
+function renderHistory() {
+  const h = getHistory();
+  $("historyList").innerHTML = h.length
+    ? `<table><thead><tr><th>Receipt ID</th><th>Receiver</th><th>Payer / Ref</th><th>GST</th><th>Total</th><th>Date</th></tr></thead><tbody>${
+        h.map(x => `<tr><td><b>${escapeHtml(x.id)}</b></td><td>${escapeHtml(x.receiver || "—")}</td><td>${escapeHtml(x.customer || "—")}</td><td>${money(x.tax)} (${escapeHtml(x.gst ?? 0)}%)</td><td><b>${money(x.total)}</b></td><td>${escapeHtml(x.date)}</td></tr>`).join("")
+      }</tbody></table>`
+    : "<p class='muted'>No saved receipts yet.</p>";
+}
+
+$("save").onclick = () => {
+  const c = calc();
+  if (c.amount <= 0) {
+    alert("Please enter an amount greater than zero.");
+    return;
+  }
+  const h = getHistory();
+  const id = "INV-" + Date.now().toString().slice(-8);
+  const date = new Date().toLocaleString("en-IN");
+  h.unshift({ ...c, id, date });
+  localStorage.setItem("ptp_receipts_v2", JSON.stringify(h));
+  $("receiptId").textContent = id;
+  renderHistory();
+  alert("Receipt " + id + " saved successfully.");
+};
+
+$("clear").onclick = () => {
+  if (confirm("Clear all saved receipts from this browser?")) {
+    localStorage.removeItem("ptp_receipts_v2");
+    renderHistory();
+  }
+};
+
+$("print").onclick = () => {
+  calc();
+  window.print();
+};
+
+$("image").onclick = () => {
+  calc();
+  const c = last;
+  const rid = $("receiptId").textContent;
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 660;
+  const x = canvas.getContext("2d");
+
+  x.fillStyle = "#f4f8fb";
+  x.fillRect(0, 0, 900, 660);
+
+  x.fillStyle = "#0c2238";
+  x.fillRect(0, 0, 900, 120);
+
+  x.fillStyle = "#ffffff";
+  x.font = "bold 34px Arial";
+  x.fillText("PAYMENT & TAX PORTAL", 48, 62);
+  x.fillStyle = "#a8e6d2";
+  x.font = "18px Arial";
+  x.fillText("Official Receipt · " + rid, 48, 94);
+
+  x.fillStyle = "#162a38";
+  x.font = "22px Arial";
+  const rows = [
+    ["Receiver Name", c.receiver],
+    ["Payer / Reference", c.customer],
+    ["Date", c.dateStr],
+    ["Base Amount", money(c.amount)],
+    ["GST Tax (" + c.gst + "%)", money(c.tax)],
+    ["TOTAL AMOUNT", money(c.total)]
+  ];
+
+  rows.forEach((r, i) => {
+    const y = 195 + i * 62;
+    if (i === rows.length - 1) {
+      x.strokeStyle = "#cbd5e1";
+      x.lineWidth = 2;
+      x.beginPath(); x.moveTo(48, y - 34); x.lineTo(852, y - 34); x.stroke();
+      x.font = "bold 26px Arial";
+      x.fillStyle = "#0e7a5f";
+    } else {
+      x.font = "22px Arial";
+      x.fillStyle = "#1e293b";
+    }
+    x.textAlign = "left";
+    x.fillText(r[0], 48, y);
+    x.textAlign = "right";
+    x.fillText(r[1], 852, y);
+  });
+
+  x.textAlign = "center";
+  x.fillStyle = "#64748b";
+  x.font = "bold 18px Arial";
+  x.fillText("payment and services", 450, 610);
+
+  const a = document.createElement("a");
+  a.download = "payment-receipt-" + rid.toLowerCase() + ".png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+};
+
+calc();
+</script>
+</body>
+</html>
